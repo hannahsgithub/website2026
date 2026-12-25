@@ -1,17 +1,24 @@
 import { useRef, useEffect, useState } from "react";
+import { Flower, Paperclip, Star, Sun } from "lucide-react";
 import QuickNav from "@/components/portfolio/QuickNav";
 import HeroSection from "@/components/portfolio/HeroSection";
 import ResumeSection from "@/components/portfolio/ResumeSection";
 import WhiteboardCanvas from "@/components/portfolio/WhiteboardCanvas";
 import PhotoGallery from "@/components/portfolio/PhotoGallery";
 import ExperiencesSection from "@/components/portfolio/ExperienceSection";
-// import ProjectsSection from "@/components/portfolio/ProjectsSection";
 import EasterEgg from "@/components/portfolio/EasterEgg";
+
+const Divider = ({ icon: Icon }: { icon: typeof Paperclip }) => (
+  <div className="w-px bg-border/50 mx-4 relative">
+    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-muted-foreground">
+      <Icon size={16} strokeWidth={1.5} />
+    </div>
+  </div>
+);
 
 const Index = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [isHovering, setIsHovering] = useState(false);
 
   // Handle horizontal scroll with mouse wheel and track progress
   useEffect(() => {
@@ -58,7 +65,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen overflow-hidden">
-      {/* Quick Nav - overlays on paper */}
+      {/* Quick Nav - quiet paper notes over the desk */}
       <QuickNav onNavigate={scrollToSection} />
 
       {/* Main scrolling canvas */}
@@ -67,74 +74,39 @@ const Index = () => {
         className="horizontal-scroll h-screen"
       >
         <div className="flex h-full min-w-max pt-20 pl-4 paper-texture">
-
-          {/* Content sections */}
           <div className="flex items-stretch relative">
             <HeroSection />
 
-            {/* Divider doodle */}
-            {/* <div className="w-px bg-border/50 mx-4 relative">
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl">
-                ✿
-              </div>
-            </div> */}
-
             <ExperiencesSection />
 
-            {/* Divider doodle */}
-            <div className="w-px bg-border/50 mx-4 relative">
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl">
-                📎
-              </div>
-            </div>
+            <Divider icon={Paperclip} />
 
             <ResumeSection />
 
-            {/* Divider doodle */}
-            <div className="w-px bg-border/50 mx-4 relative">
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl">
-                ★
-              </div>
-            </div>
+            <Divider icon={Star} />
 
-            {/* <ProjectsSection /> */}
             <WhiteboardCanvas />
 
-            {/* Divider doodle */}
-            <div className="w-px bg-border/50 mx-4 relative">
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl">
-                ❀
-              </div>
-            </div>
+            <Divider icon={Flower} />
 
             <PhotoGallery />
 
-            {/* Divider doodle */}
-            <div className="w-px bg-border/50 mx-4 relative">
-              <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-2xl">
-                ☆
-              </div>
-            </div>
+            <Divider icon={Sun} />
 
             <EasterEgg />
           </div>
         </div>
       </div>
 
-      {/* Interactive scroll indicator */}
-      <div
-        className="fixed bottom-4 z-40 w-60"
-        onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
-      >
-        {/* Playful label */}
-        <div className="mt-8 bg-sticky-yellow p-2 sticky-note max-w-xs">
-          <p className={`font-sketch text-center text-sm text-muted-foreground transition-all duration-300 ${isHovering ? 'scale-105' : ''}`}>
+      {/* Scroll progress note */}
+      <div className="fixed bottom-4 z-40 w-60">
+        <div className="bg-card p-2 sticky-note max-w-xs">
+          <p className="font-sketch text-center text-sm text-muted-foreground">
             {scrollProgress < 5
-              ? "← scroll sideways! →"
+              ? "scroll sideways"
               : scrollProgress > 95
-                ? "you made it!"
-                : `${Math.round(scrollProgress)}% explored~`}
+                ? "end of the page"
+                : `${Math.round(scrollProgress)}% explored`}
           </p>
         </div>
       </div>

@@ -2,43 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hannah Song Portfolio - Whiteboard/Sketchbook Design System */
+/* Hannah Song Portfolio - desk/sketchbook design system.
+   Warm paper neutrals and one ink-blue accent; sticky-note and marker
+   colors survive only inside the two moments (whiteboard, photo wall). */
 
 @layer base {
   :root {
-    /* Main canvas - soft lavender frame with paper center */
-    --background: 270 30% 92%;
-    --foreground: 240 10% 20%;
+    /* Desk surface - warm paper */
+    --background: 40 32% 93%;
+    --foreground: 30 12% 20%;
 
-    /* Paper texture area */
-    --card: 40 30% 96%;
-    --card-foreground: 240 10% 20%;
+    /* Paper */
+    --card: 45 40% 97%;
+    --card-foreground: 30 12% 20%;
 
-    --popover: 40 30% 96%;
-    --popover-foreground: 240 10% 20%;
+    --popover: 45 40% 97%;
+    --popover-foreground: 30 12% 20%;
 
-    --primary: 270 40% 60%;
-    --primary-foreground: 0 0% 100%;
+    /* One ink accent: pen blue, dark enough for text on paper */
+    --primary: 215 45% 38%;
+    --primary-foreground: 45 40% 97%;
 
-    --secondary: 40 40% 90%;
-    --secondary-foreground: 240 10% 20%;
+    --secondary: 40 18% 90%;
+    --secondary-foreground: 30 12% 20%;
 
-    --muted: 270 20% 88%;
-    --muted-foreground: 240 10% 45%;
+    --muted: 40 14% 88%;
+    --muted-foreground: 35 8% 45%;
 
-    --accent: 330 70% 65%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 215 45% 38%;
+    --accent-foreground: 45 40% 97%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 45 40% 97%;
 
-    --border: 270 20% 80%;
-    --input: 270 20% 85%;
-    --ring: 270 40% 60%;
+    /* Quiet hairlines */
+    --border: 35 12% 80%;
+    --input: 35 12% 85%;
+    --ring: 215 45% 38%;
 
     --radius: 0.75rem;
 
-    /* Sticky note colors */
+    /* Sticky-note colors - moments only */
     --sticky-yellow: 50 95% 70%;
     --sticky-green: 140 60% 70%;
     --sticky-pink: 340 80% 80%;
@@ -46,7 +50,7 @@
     --sticky-orange: 30 90% 70%;
     --sticky-purple: 270 60% 75%;
 
-    /* Drawing colors */
+    /* Marker colors - the drawing moment */
     --draw-black: 0 0% 15%;
     --draw-blue: 210 90% 50%;
     --draw-red: 0 80% 55%;
@@ -56,66 +60,66 @@
     --draw-pink: 330 80% 65%;
     --draw-purple: 270 70% 60%;
 
-    /* Whiteboard/frame */
-    --frame: 270 25% 85%;
-    --paper: 45 40% 97%;
+    /* Frame and paper */
+    --frame: 40 18% 88%;
+    --paper: 45 45% 97%;
 
     /* Font families */
     --font-handwritten: "Caveat", cursive;
     --font-sketch: "Patrick Hand", cursive;
     --font-body: "Inter", sans-serif;
 
-    --sidebar-background: 270 30% 92%;
-    --sidebar-foreground: 240 10% 20%;
-    --sidebar-primary: 270 40% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 270 20% 88%;
-    --sidebar-accent-foreground: 240 10% 20%;
-    --sidebar-border: 270 20% 80%;
-    --sidebar-ring: 270 40% 60%;
+    --sidebar-background: 40 32% 93%;
+    --sidebar-foreground: 30 12% 20%;
+    --sidebar-primary: 215 45% 38%;
+    --sidebar-primary-foreground: 45 40% 97%;
+    --sidebar-accent: 40 14% 88%;
+    --sidebar-accent-foreground: 30 12% 20%;
+    --sidebar-border: 35 12% 80%;
+    --sidebar-ring: 215 45% 38%;
   }
 
   .dark {
-    /* Chalkboard mode */
-    --background: 220 20% 12%;
-    --foreground: 45 20% 90%;
+    /* Chalkboard mode - warm neutrals */
+    --background: 30 10% 12%;
+    --foreground: 40 22% 90%;
 
-    --card: 220 15% 18%;
-    --card-foreground: 45 20% 90%;
+    --card: 30 9% 17%;
+    --card-foreground: 40 22% 90%;
 
-    --popover: 220 15% 18%;
-    --popover-foreground: 45 20% 90%;
+    --popover: 30 9% 17%;
+    --popover-foreground: 40 22% 90%;
 
-    --primary: 270 50% 70%;
-    --primary-foreground: 220 20% 12%;
+    --primary: 215 60% 70%;
+    --primary-foreground: 30 10% 12%;
 
-    --secondary: 220 15% 25%;
-    --secondary-foreground: 45 20% 90%;
+    --secondary: 30 8% 24%;
+    --secondary-foreground: 40 22% 90%;
 
-    --muted: 220 15% 25%;
-    --muted-foreground: 45 15% 65%;
+    --muted: 30 8% 24%;
+    --muted-foreground: 40 10% 65%;
 
-    --accent: 330 60% 70%;
-    --accent-foreground: 220 20% 12%;
+    --accent: 215 60% 70%;
+    --accent-foreground: 30 10% 12%;
 
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 45 20% 90%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 40 22% 90%;
 
-    --border: 220 15% 30%;
-    --input: 220 15% 25%;
-    --ring: 270 50% 70%;
+    --border: 30 8% 28%;
+    --input: 30 8% 24%;
+    --ring: 215 60% 70%;
 
-    --frame: 220 15% 15%;
-    --paper: 220 12% 20%;
+    --frame: 30 8% 15%;
+    --paper: 30 8% 20%;
 
-    --sidebar-background: 220 20% 12%;
-    --sidebar-foreground: 45 20% 90%;
-    --sidebar-primary: 270 50% 70%;
-    --sidebar-primary-foreground: 220 20% 12%;
-    --sidebar-accent: 220 15% 25%;
-    --sidebar-accent-foreground: 45 20% 90%;
-    --sidebar-border: 220 15% 30%;
-    --sidebar-ring: 270 50% 70%;
+    --sidebar-background: 30 10% 12%;
+    --sidebar-foreground: 40 22% 90%;
+    --sidebar-primary: 215 60% 70%;
+    --sidebar-primary-foreground: 30 10% 12%;
+    --sidebar-accent: 30 8% 24%;
+    --sidebar-accent-foreground: 40 22% 90%;
+    --sidebar-border: 30 8% 28%;
+    --sidebar-ring: 215 60% 70%;
   }
 }
 
@@ -165,25 +169,25 @@
     box-shadow: 2px 2px 5px hsl(var(--foreground) / 0.1),
       inset 0 -40px 40px -40px hsl(var(--foreground) / 0.05);
     transform: rotate(-2deg);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .sticky-note:hover {
-    transform: rotate(0deg) scale(1.05);
-    box-shadow: 4px 4px 10px hsl(var(--foreground) / 0.15),
-      inset 0 -40px 40px -40px hsl(var(--foreground) / 0.05);
+    transform: rotate(0deg);
   }
 
+  /* Signature: the hand-drawn wobbly border, framed things only */
   .hand-drawn-border {
     border: 2px solid hsl(var(--foreground) / 0.7);
     border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
   }
 
   .polaroid {
-    background: white;
-    padding: 0.75rem 0.75rem 2.5rem 0.75rem;
-    box-shadow: 0 4px 6px hsl(var(--foreground) / 0.1);
+    background: hsl(var(--card));
+    padding: 12px 12px 40px 12px;
+    box-shadow: 0 2px 6px hsl(var(--foreground) / 0.12);
   }
+
   .horizontal-scroll {
     overflow-x: auto;
     overflow-y: hidden;
@@ -194,20 +198,5 @@
 
   .horizontal-scroll::-webkit-scrollbar {
     display: none;
-  }
-
-  .doodle-star {
-    clip-path: polygon(
-      50% 0%,
-      61% 35%,
-      98% 35%,
-      68% 57%,
-      79% 91%,
-      50% 70%,
-      21% 91%,
-      32% 57%,
-      2% 35%,
-      39% 35%
-    );
   }
 }

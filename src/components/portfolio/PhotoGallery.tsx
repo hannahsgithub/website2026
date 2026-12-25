@@ -1,11 +1,3 @@
-const PLACEHOLDER_PHOTOS = [
-  { id: 1, caption: "Coffee & Code", rotation: "-rotate-3" },
-  { id: 2, caption: "Team hackathon!", rotation: "rotate-2" },
-  { id: 3, caption: "Exploring nature", rotation: "-rotate-1" },
-  { id: 4, caption: "Late night debugging", rotation: "rotate-3" },
-  { id: 5, caption: "Conference vibes", rotation: "-rotate-2" },
-];
-
 const PHOTOS = [
   {
     id: 1,
@@ -39,7 +31,6 @@ const PHOTOS = [
   },
 ];
 
-
 const PhotoGallery = () => {
   return (
     <section
@@ -55,13 +46,10 @@ const PhotoGallery = () => {
           <div
             key={photo.id}
             className={`
-        polaroid ${photo.rotation}
-        hover:rotate-0 hover:scale-105 transition-all duration-300
-        cursor-pointer
-      `}
-            style={{
-              marginTop: index % 2 === 0 ? "20px" : "0px",
-            }}
+              polaroid ${photo.rotation}
+              hover:rotate-0 transition-transform
+              ${index % 2 === 0 ? "mt-5" : ""}
+            `}
           >
             <img
               src={photo.src}
@@ -76,8 +64,7 @@ const PhotoGallery = () => {
         ))}
       </div>
 
-
-      {/* Decorative tape */}
+      {/* Tape holding the wall */}
       <div className="absolute top-4 left-1/2 -translate-x-1/2 w-16 h-6 bg-sticky-yellow/60 rotate-3" />
     </section>
   );

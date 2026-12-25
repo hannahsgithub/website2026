@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Underline } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface PublishedDrawing {
@@ -25,95 +25,79 @@ const HeroSection = () => {
     window.addEventListener('drawingPublished', handleDrawingPublished);
     return () => window.removeEventListener('drawingPublished', handleDrawingPublished);
   }, []);
+
   return (
     <section
       id="about"
-      className="min-w-[600px] h-full flex flex-col justify-center px-12 py-8"
+      className="min-w-[600px] h-full flex flex-col justify-center px-8 py-8"
     >
-      {/* Decorative doodles */}
-      <div className="absolute top-8 right-8">
-        <div className="w-8 h-8 bg-sticky-yellow doodle-star animate-float" />
-      </div>
-      <div className="absolute bottom-20 right-20">
-        <svg width="40" height="40" viewBox="0 0 40 40" className="text-draw-pink opacity-70">
-          <path
-            d="M20 5 C25 15, 35 15, 35 25 C35 32, 28 37, 20 37 C12 37, 5 32, 5 25 C5 15, 15 15, 20 5"
-            fill="currentColor"
-          />
-        </svg>
-      </div>
-
-      <div className="flex flex-col items-start gap-6 relative">
-        {/* Avatar */}
-        {/* <div className="w-32 h-32 rounded-full bg-sticky-blue border-4 border-foreground/20 overflow-hidden flex items-center justify-center">
-          <span className="text-6xl">👩‍💻</span>
-        </div> */}
+      <div className="flex flex-col items-start gap-6">
         <div className="flex items-center justify-center w-40 h-40 rounded-full overflow-hidden hand-drawn-border">
           <img
             src="/images/me.png"
-            alt="Me"
+            alt="Hannah Song"
             className="w-full h-full object-cover"
           />
         </div>
 
-
-        {/* Intro */}
         <div className="space-y-4">
-          <h1 className="text-5xl font-handwritten font-bold text-foreground">
-            Hi! I'm <span className="text-primary">Hannah Song</span>
+          <h1 className="text-5xl font-handwritten text-foreground">
+            Hannah Song
           </h1>
 
           <ul className="font-sketch text-xl text-foreground/80 space-y-2 ml-6 list-disc">
             <li>Systems Design Engineering @ UWaterloo</li>
-            {/* <li>Prev. SWE intern @ <span className="underline text-primary"><a href="http://shopify.com" target="_blank">Shopify</a></span></li> */}
-            <li>Looking for <span className="underline">Summer 2026 Internship + 2027 New Grad roles!</span></li>
+            <li>Looking for Summer 2026 internships and 2027 new grad roles</li>
           </ul>
         </div>
 
-        {/* Social Links */}
+        {/* Social links - quiet paper, ink on hover */}
         <div className="flex gap-4 mt-4">
           <a
-            href="http://github.com/hannahsgithub"
+            href="https://github.com/hannahsgithub"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 bg-sticky-purple/80 rounded-lg hand-drawn-border hover:scale-110 transition-transform"
+            aria-label="GitHub"
+            className="p-3 bg-card rounded-lg hand-drawn-border text-foreground/70 hover:text-primary transition-colors"
           >
-            <Github size={24} className="text-foreground" />
+            <Github size={24} />
           </a>
           <a
-            href="http://linkedin.com/in/hannah-song-uw"
+            href="https://www.linkedin.com/in/hannah-song-uw"
             target="_blank"
             rel="noopener noreferrer"
-            className="p-3 bg-sticky-blue/80 rounded-lg hand-drawn-border hover:scale-110 transition-transform"
+            aria-label="LinkedIn"
+            className="p-3 bg-card rounded-lg hand-drawn-border text-foreground/70 hover:text-primary transition-colors"
           >
-            <Linkedin size={24} className="text-foreground" />
+            <Linkedin size={24} />
           </a>
           <a
             href="mailto:h9song@uwaterloo.ca"
-            className="p-3 bg-sticky-pink/80 rounded-lg hand-drawn-border hover:scale-110 transition-transform"
+            aria-label="Email"
+            className="p-3 bg-card rounded-lg hand-drawn-border text-foreground/70 hover:text-primary transition-colors"
           >
-            <Mail size={24} className="text-foreground" />
+            <Mail size={24} />
           </a>
         </div>
 
-        {/* Published Drawings Gallery */}
+        {/* Published drawings */}
         {publishedDrawings.length > 0 && (
           <div className="mt-8">
             <h3 className="font-handwritten text-2xl text-foreground mb-4">
-              Visitor Creations!{" "}
+              Visitor drawings{" "}
               <a
                 href="#draw"
-                className="underline cursor-pointer text-primary hover:opacity-80"
+                className="underline cursor-pointer text-primary"
               >
                 make your own
               </a>
             </h3>
 
-            <div className="grid grid-cols-4 gap-2 max-w-md">
+            <div className="grid grid-cols-4 gap-4 max-w-md">
               {publishedDrawings.slice(-8).reverse().map((drawing: PublishedDrawing) => (
                 <div
                   key={drawing.id}
-                  className="w-20 h-20 border-2 border-foreground/20 rounded-lg overflow-hidden hover:scale-105 transition-transform cursor-pointer"
+                  className="w-20 h-20 border-2 border-foreground/20 rounded-lg overflow-hidden"
                   title={`Created ${new Date(drawing.timestamp).toLocaleDateString()}`}
                 >
                   <img
@@ -125,8 +109,8 @@ const HeroSection = () => {
               ))}
             </div>
             {publishedDrawings.length > 8 && (
-              <p className="font-sketch text-sm text-foreground/60 mt-2">
-                Showing latest 8 drawings
+              <p className="font-sketch text-sm text-muted-foreground mt-2">
+                Showing the latest 8
               </p>
             )}
           </div>

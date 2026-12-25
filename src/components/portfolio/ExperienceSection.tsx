@@ -1,11 +1,18 @@
 const EXPERIENCES = [
     {
+        company: "Rippling",
+        url: "https://www.rippling.com/",
+        role: "Software Engineer Intern",
+        location: "San Francisco",
+        highlight: "brought Rippling's custom apps into mobile",
+        current: true,
+    },
+    {
         company: "Shopify",
         url: "https://shopify.com",
         role: "Software Engineer Intern",
         location: "Toronto",
         highlight: "building high traffic pages that support billions in merchant financing",
-        current: true,
     },
     {
         company: "Voxer",

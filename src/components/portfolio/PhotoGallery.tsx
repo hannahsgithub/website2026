@@ -7,8 +7,8 @@ const PHOTOS = [
   },
   {
     id: 2,
-    src: "/images/pottery.jpg",
-    caption: "super chickens",
+    src: "/images/cookies.jpg",
+    caption: "holiday cookies",
     rotation: "rotate-2",
   },
   {
@@ -19,8 +19,8 @@ const PHOTOS = [
   },
   {
     id: 4,
-    src: "/images/pikachu.jpg",
-    caption: "pikachu in a bag",
+    src: "/images/penguins.jpg",
+    caption: "crochet penguins",
     rotation: "rotate-3",
   },
   {

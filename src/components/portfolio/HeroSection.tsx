@@ -47,7 +47,7 @@ const HeroSection = () => {
 
           <ul className="font-sketch text-xl text-foreground/80 space-y-2 ml-6 list-disc">
             <li>Systems Design Engineering @ UWaterloo</li>
-            <li>Looking for Summer 2026 internships and 2027 new grad roles</li>
+            <li>Looking for 2027 new grad roles</li>
           </ul>
         </div>
 
